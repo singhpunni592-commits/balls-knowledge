@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Ball: Neon Defiance - Hardcore Platformer</title>
+  <meta name="description" content="Engage in Red Ball: Neon Defiance, a premium, high-difficulty neon platformer. Dodge lasers, conquer boss fights, and survive 10 brutal levels.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio Toggle (Synth Sound Effects) -->
+  <button id="audio-toggle" title="Toggle Sound FX">
+    <!-- Speaker Icon -->
+    <svg id="audio-icon-on" viewBox="0 0 24 24">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+  </button>
+
+  <!-- Main Game Frame -->
+  <div id="game-container">
+    
+    <!-- HUD Layer -->
+    <div id="hud">
+      <div class="hud-panel" id="level-indicator">
+        LEVEL: <span id="current-level-val" class="hud-value">1/10</span>
+      </div>
+      <div class="hud-panel" id="lives-indicator">
+        LIVES: 
+        <div id="lives-container">
+          <span class="heart">❤</span>
+          <span class="heart">❤</span>
+          <span class="heart">❤</span>
+        </div>
+      </div>
+      <div class="hud-panel" id="deaths-indicator">
+        DEATHS: <span id="death-count-val" class="hud-value">0</span>
+      </div>
+    </div>
+
+    <!-- Controls Overlay Hint -->
+    <div id="controls-hint">
+      MOVE: A/D or ARROWS | JUMP: W, SPACE, or UP | RESTART LEVEL: R | PAUSE: ESC
+    </div>
+
+    <!-- Canvas for rendering the game -->
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+
+    <!-- Boss Health Bar -->
+    <div id="boss-bar-container">
+      <div id="boss-name">The Grid Overseer</div>
+      <div id="boss-health-bg">
+        <div id="boss-health-bar"></div>
+      </div>
+    </div>
+
+    <!-- Screen Overlays -->
+
+    <!-- 1. Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1 class="title-glow">RED BALL<span>.</span></h1>
+      <p class="subtitle">NEON DEFIANCE</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-start">Start Game</button>
+        <button class="btn btn-secondary" id="btn-level-select">Level Select</button>
+      </div>
+      <p class="info-text">
+        Inspired by the OG Red Ball. Dodge spikes, jump walls, reverse gravity, and defeat the security cores. Warning: Extremely difficult platforming ahead.
+      </p>
+    </div>
+
+    <!-- 2. Level Select Screen -->
+    <div id="level-select-screen" class="screen">
+      <h2 class="title-glow" style="font-size: 2.2rem; margin-bottom: 25px;">Select Level</h2>
+      <div class="level-grid" id="level-grid-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" id="btn-level-back">Back to Menu</button>
+      </div>
+    </div>
+
+    <!-- 3. Pause Screen -->
+    <div id="pause-screen" class="screen">
+      <h2 class="title-glow" style="font-size: 2.5rem; margin-bottom: 30px;">PAUSED</h2>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-resume">Resume</button>
+        <button class="btn btn-secondary" id="btn-restart-level">Restart Level</button>
+        <button class="btn btn-danger" id="btn-pause-menu">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- 4. Game Over Screen -->
+    <div id="game-over-screen" class="screen">
+      <h2 class="title-glow danger-glow" style="font-size: 3rem; margin-bottom: 10px;">CORE DESTROYED</h2>
+      <p class="subtitle" style="margin-bottom: 30px; color: var(--neon-red);">YOU RAN OUT OF LIVES</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-retry">Retry Level</button>
+        <button class="btn btn-danger" id="btn-gameover-menu">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- 5. Victory Screen -->
+    <div id="victory-screen" class="screen">
+      <h2 class="title-glow victory-glow" style="font-size: 3rem; margin-bottom: 10px;">SYSTEM OVERRIDDEN</h2>
+      <p class="subtitle" style="margin-bottom: 20px; color: var(--neon-green);">ALL SECTORS CLEARED</p>
+      <div style="margin-bottom: 35px; text-align: center; font-family: var(--font-display); line-height: 2;">
+        <div>TOTAL TIME: <span id="victory-time" class="hud-value">0s</span></div>
+        <div>TOTAL DEATHS: <span id="victory-deaths" class="hud-value">0</span></div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-victory-menu">Main Menu</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
